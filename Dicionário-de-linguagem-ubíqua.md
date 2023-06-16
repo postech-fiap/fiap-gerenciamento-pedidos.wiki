@@ -11,6 +11,7 @@
 * Notificação: Processo responsável por avisar ao cliente que o pedido ficou pronto.
 * Pagamento: Processo para autorizar o débito do cliente conforme o pedido feito.
 * Pedido: Agrupamento de produtos de consumo escolhidos pelo cliente.
+* Produto: Item disponível para consumo dos clientes, este estará agregados num pedido.
 * Sistema: Interface para interação do cliente ou atendente, responsável por controlar o processo do pedido no restaurante.
 * Sobremesa: Todo consumível que pode complementar o lanche, como sorvete ou cookies.
 * Status: Dado responsável por informar a situação atual do pedido (Recebido, em preparação, pronto, finalizado).
