@@ -1,5 +1,5 @@
 * **Acompanhamento:** Categoria de produto responsável por identificar todo consumível que pode complementar o pedido como batata, nuggets, onion rings e etc.
-* **Atendente: Pessoa responsável pelo preparo e controle do status do pedido.
+* **Atendente:** Pessoa responsável pelo preparo e controle do status do pedido.
 * **Bebida:** Categoria de produto responsável por identificar todo consumível líquido como água, suco, refrigerante, chá e etc.
 * **Categoria:** Classifica os itens como lanche, acompanhamento, bebida ou sobremesa.
 * **Checkout:** Interface de revisão dos itens do pedido, do valor total e quantidade para posterior confirmação do pagamento pelo cliente.
