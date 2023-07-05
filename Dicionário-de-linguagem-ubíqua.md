@@ -14,4 +14,5 @@
 * **Sistema:** Interface para interação do cliente ou atendente, responsável por controlar o processo do pedido no restaurante.
 * **Sobremesa:** Categoria de produto responsável por identificar todo consumível que pode complementar o lanche, como sorvete, cookies e etc.
 * **Status:** Dado responsável por informar a situação atual do pedido (Recebido, em preparação, pronto, finalizado).
-* **Tempo de preparo:** tempo aproximado em minutos que um pedido demora para ficar pronto.
+* **Tempo de preparo:** tempo que um produto demora para ficar pronto.
+* **Tempo de espera:** tempo aproximado em minutos que um pedido demora para ficar pronto.
