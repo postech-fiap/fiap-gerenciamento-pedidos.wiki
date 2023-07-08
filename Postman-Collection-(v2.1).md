@@ -17,7 +17,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"nome\": \"Hamburger 3\",\n    \"descricao\": \"Hamburger triplo 3\",\n    \"categoria\": \"LANCHE\",\n    \"valor\": 50.99,\n    \"tempo_preparo\": 150,\n    \"imagem\": \"hamburger3.png\"\n}",
+							"raw": "{\n    \"nome\": \"Beirute\",\n    \"descricao\": \"Beirute da casa\",\n    \"categoria\": \"LANCHE\",\n    \"valor\": 36.99,\n    \"tempo_preparo\": 10,\n    \"imagem\": \"/beirute.png\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -43,7 +43,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "localhost:8080/produtos/categoria/LANCHE",
+							"raw": "localhost:8080/produtos/categoria/:categoria",
 							"host": [
 								"localhost"
 							],
@@ -51,7 +51,13 @@
 							"path": [
 								"produtos",
 								"categoria",
-								"LANCHE"
+								":categoria"
+							],
+							"variable": [
+								{
+									"key": "categoria",
+									"value": "LANCHE"
+								}
 							]
 						}
 					},
@@ -63,14 +69,20 @@
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "localhost:8080/produtos/8",
+							"raw": "localhost:8080/produtos/:id",
 							"host": [
 								"localhost"
 							],
 							"port": "8080",
 							"path": [
 								"produtos",
-								"8"
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "5"
+								}
 							]
 						}
 					},
@@ -82,14 +94,20 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "localhost:8080/produtos/63",
+							"raw": "localhost:8080/produtos/:id",
 							"host": [
 								"localhost"
 							],
 							"port": "8080",
 							"path": [
 								"produtos",
-								"63"
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
 							]
 						}
 					},
@@ -102,7 +120,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"id\": 8,\n    \"nome\": \"eeeeeeee\",\n    \"descricao\": \"eeeeeeee\",\n    \"categoria\": \"LANCHE\",\n    \"valor\": 3,\n    \"tempo_preparo\": 2,\n    \"imagem\": {\n        \"caminho\": \"sssss.jpg\"\n    }\n}",
+							"raw": "{\n    \"id\": 6,\n    \"nome\": \"Beirute\",\n    \"descricao\": \"Beirute especial\",\n    \"categoria\": \"LANCHE\",\n    \"valor\": 39.99,\n    \"tempo_preparo\": 12,\n    \"imagem\": {\n        \"id\": 7,\n        \"caminho\": \"/beirute.png\"\n    }\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -128,16 +146,26 @@
 						"method": "PATCH",
 						"header": [],
 						"url": {
-							"raw": "localhost:8080/produtos/11/disponivel/true",
+							"raw": "localhost:8080/produtos/:id/disponivel/:disponivel",
 							"host": [
 								"localhost"
 							],
 							"port": "8080",
 							"path": [
 								"produtos",
-								"11",
+								":id",
 								"disponivel",
-								"true"
+								":disponivel"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "6"
+								},
+								{
+									"key": "disponivel",
+									"value": "false"
+								}
 							]
 						}
 					},
@@ -183,7 +211,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "http://localhost:8080/clientes/cpf/111.111.111-14",
+							"raw": "http://localhost:8080/clientes/cpf/:cpf",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -192,7 +220,13 @@
 							"path": [
 								"clientes",
 								"cpf",
-								"111.111.111-14"
+								":cpf"
+							],
+							"variable": [
+								{
+									"key": "cpf",
+									"value": "111.111.111-14"
+								}
 							]
 						}
 					},
@@ -219,7 +253,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"cliente_id\": 2,\n    \"produtos\": [\n        {\n            \"produto_id\": 6,\n            \"quantidade\": 1\n        },\n \n        {\n            \"produto_id\": 8,\n            \"quantidade\": 3,\n            \"comentario\": \"Sem salada\"\n        }\n    ]\n}"
+							"raw": "{\n    \"cliente_id\": 1,\n    \"produtos\": [\n        {\n            \"produto_id\": 1,\n            \"quantidade\": 1\n        },\n        {\n            \"produto_id\": 6,\n            \"quantidade\": 3,\n            \"comentario\": \"Sem salada\"\n        }\n    ]\n}"
 						},
 						"url": {
 							"raw": "http://localhost:8080/pedidos",
@@ -241,7 +275,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "http://localhost:8080/pedidos?status=RECEBIDO",
+							"raw": "http://localhost:8080/pedidos?dataInicial=2023-07-06T00:00:00-03:00&dataFinal=2023-07-07T23:45:00-03:00&status=RECEBIDO",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -253,13 +287,11 @@
 							"query": [
 								{
 									"key": "dataInicial",
-									"value": "2023-06-25T00:00:00-03:00",
-									"disabled": true
+									"value": "2023-07-06T00:00:00-03:00"
 								},
 								{
 									"key": "dataFinal",
-									"value": "2023-06-25T16:25:00-03:00",
-									"disabled": true
+									"value": "2023-07-07T23:45:00-03:00"
 								},
 								{
 									"key": "status",
@@ -310,14 +342,14 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "http://localhost:8080/pedidos",
+							"raw": "http://localhost:8080/categorias",
 							"protocol": "http",
 							"host": [
 								"localhost"
 							],
 							"port": "8080",
 							"path": [
-								"pedidos"
+								"categorias"
 							]
 						}
 					},
