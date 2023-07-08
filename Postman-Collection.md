@@ -1,4 +1,5 @@
-```{
+```
+{
 	"info": {
 		"_postman_id": "ba7e5e35-2c27-4e49-a013-c941239a17dd",
 		"name": "Gerenciamento de Pedidos",
@@ -325,4 +326,5 @@
 			]
 		}
 	]
-}```
+}
+```
