@@ -17,7 +17,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"nome\": \"Beirute\",\n    \"descricao\": \"Beirute da casa\",\n    \"categoria\": \"LANCHE\",\n    \"valor\": 36.99,\n    \"tempo_preparo\": 10,\n    \"imagem\": \"/beirute.png\"\n}",
+							"raw": "{\n    \"nome\": \"Brigadeiro\",\n    \"descricao\": \"Beirute da casa\",\n    \"categoria\": \"SOBREMESA\",\n    \"valor\": 6.99,\n    \"tempo_preparo\": 10,\n    \"imagem\": \"/beirute.png\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -56,7 +56,7 @@
 							"variable": [
 								{
 									"key": "categoria",
-									"value": "LANCHE"
+									"value": "SOBREMESA"
 								}
 							]
 						}
@@ -81,7 +81,7 @@
 							"variable": [
 								{
 									"key": "id",
-									"value": "5"
+									"value": "4"
 								}
 							]
 						}
@@ -106,7 +106,7 @@
 							"variable": [
 								{
 									"key": "id",
-									"value": "1"
+									"value": "5"
 								}
 							]
 						}
@@ -120,7 +120,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"id\": 6,\n    \"nome\": \"Beirute\",\n    \"descricao\": \"Beirute especial\",\n    \"categoria\": \"LANCHE\",\n    \"valor\": 39.99,\n    \"tempo_preparo\": 12,\n    \"imagem\": {\n        \"id\": 7,\n        \"caminho\": \"/beirute.png\"\n    }\n}",
+							"raw": "{\n    \"id\": 5,\n    \"nome\": \"Beirute\",\n    \"descricao\": \"Beirute especial\",\n    \"categoria\": \"LANCHE\",\n    \"valor\": 89.99,\n    \"tempo_preparo\": 12,\n    \"imagem\": {\n        \"id\": 7,\n        \"caminho\": \"/beirute.png\"\n    }\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -160,11 +160,11 @@
 							"variable": [
 								{
 									"key": "id",
-									"value": "6"
+									"value": "5"
 								},
 								{
 									"key": "disponivel",
-									"value": "false"
+									"value": "true"
 								}
 							]
 						}
@@ -188,7 +188,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"nome\": \"Mel\",\n    \"email\": \"test@test.com\",\n    \"cpf\": \"111.111.111-14\"\n}"
+							"raw": "{\n    \"nome\": \"Mel\",\n    \"email\": \"test@test.com\",\n    \"cpf\": \"414.515.810-50\"\n}"
 						},
 						"url": {
 							"raw": "http://localhost:8080/clientes/cpf",
@@ -225,7 +225,7 @@
 							"variable": [
 								{
 									"key": "cpf",
-									"value": "111.111.111-14"
+									"value": "414.515.810-50"
 								}
 							]
 						}
@@ -253,7 +253,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"cliente_id\": 1,\n    \"produtos\": [\n        {\n            \"produto_id\": 1,\n            \"quantidade\": 1\n        },\n        {\n            \"produto_id\": 6,\n            \"quantidade\": 3,\n            \"comentario\": \"Sem salada\"\n        }\n    ]\n}"
+							"raw": "{\n    \"cliente_id\": 2,\n    \"produtos\": [\n        {\n            \"produto_id\": 5,\n            \"quantidade\": 1,\n            \"comentario\": \"Sem salada\"\n        }\n    ]\n}"
 						},
 						"url": {
 							"raw": "http://localhost:8080/pedidos",
@@ -270,12 +270,12 @@
 					"response": []
 				},
 				{
-					"name": "Obter por status",
+					"name": "Obter",
 					"request": {
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "http://localhost:8080/pedidos?dataInicial=2023-07-06T00:00:00-03:00&dataFinal=2023-07-07T23:45:00-03:00&status=RECEBIDO",
+							"raw": "http://localhost:8080/pedidos",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -283,20 +283,6 @@
 							"port": "8080",
 							"path": [
 								"pedidos"
-							],
-							"query": [
-								{
-									"key": "dataInicial",
-									"value": "2023-07-06T00:00:00-03:00"
-								},
-								{
-									"key": "dataFinal",
-									"value": "2023-07-07T23:45:00-03:00"
-								},
-								{
-									"key": "status",
-									"value": "RECEBIDO"
-								}
 							]
 						}
 					},
@@ -314,7 +300,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"pedido_id\": 1,\n    \"status\": \"FINALIZADO\"\n}"
+							"raw": "{\n    \"pedido_id\": 1,\n    \"status\": \"PRONTO\"\n}"
 						},
 						"url": {
 							"raw": "http://localhost:8080/pedidos/status",
@@ -350,6 +336,78 @@
 							"port": "8080",
 							"path": [
 								"categorias"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Pagamento",
+			"item": [
+				{
+					"name": "Finalizar",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"action\": \"payment.created\",\n    \"api_version\": \"v1\",\n    \"data\": {\n        \"id\": \"62923768353\"\n    },\n    \"date_created\": \"2023-09-02T01:03:23Z\",\n    \"id\": 107342936916,\n    \"live_mode\": true,\n    \"type\": \"payment\",\n    \"user_id\": \"1443012156\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/pagamentos/finalizar?data.id=62923768353&type=payment",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"pagamentos",
+								"finalizar"
+							],
+							"query": [
+								{
+									"key": "data.id",
+									"value": "62923768353"
+								},
+								{
+									"key": "type",
+									"value": "payment"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Consultar status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/pedidos/:id/pagamento/status",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"pedidos",
+								":id",
+								"pagamento",
+								"status"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "4"
+								}
 							]
 						}
 					},
